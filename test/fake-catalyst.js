@@ -4,9 +4,8 @@
 // they check the requests the SDK sends. It only knows the ZCQL shapes this repo uses and
 // answers 400 to anything else. It is not proof of how the real service behaves.
 //
-// It refuses every UPDATE on purpose. On a live project, several overlapping
-// "UPDATE ... WHERE state = old" calls all succeeded, so that is not a safe claim. A unique
-// column is: one insert wins and the others get DUPLICATE_VALUE.
+// It refuses every UPDATE on purpose. "UPDATE ... WHERE state = old" is not a lock, so it is
+// not a safe claim. A unique column is: one insert wins and the others get DUPLICATE_VALUE.
 const http = require('node:http');
 
 function parseCondition(text) {

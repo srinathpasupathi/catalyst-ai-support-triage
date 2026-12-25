@@ -68,7 +68,7 @@ async function createStore(req) {
     },
 
     // claim_key is unique, so only one request can insert a given attempt. Don't replace this
-    // with "UPDATE ... WHERE claimed_at = old": overlapping updates can all succeed.
+    // with "UPDATE ... WHERE claimed_at = old": a conditional UPDATE is not a lock.
     async insertClaim(key, { attempt, claimedAt, token }) {
       await datastore.table(CLAIMS).insertRow({
         claim_key: `${safeKey(key)}-${attempt}`,
