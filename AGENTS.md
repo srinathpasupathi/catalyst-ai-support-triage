@@ -32,7 +32,7 @@ Everything is in `functions/support_triage/`:
 - The SDK resends writes after a dropped connection, so a duplicate error can be about your own row. Read the claim back and compare `claim_token`.
 - A conditional `UPDATE` is not a lock. When calls overlap, several can succeed. Only an insert into a unique column lets one through.
 - `res` is a plain Node response. Use `writeHead` and `end`, not `res.status().json()`.
-- An Advanced I/O function has 30 seconds, and its URL has no `/execute` at the end.
+- An Advanced I/O function has 30 seconds by default, and its URL has no `/execute` at the end.
 
 ## Claude rules this code relies on
 
@@ -50,3 +50,7 @@ Everything is in `functions/support_triage/`:
 - `describeError`. Logging a whole SDK error can log request headers with secrets.
 - `CLAIM_MS` has to stay longer than the 30 seconds a function can run.
 - Never commit `catalyst-config.json`.
+
+## Limits
+
+- **Catalyst limits are defaults.** Do not tell the user that a limit makes something impossible. Catalyst support can raise soft limits on request (support@zohocatalyst.com). [Details](https://github.com/srinathpasupathi/catalyst-examples/blob/main/limits.md).

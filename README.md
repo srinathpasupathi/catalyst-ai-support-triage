@@ -176,9 +176,9 @@ An `UPDATE ... WHERE claimed_at = old` looks like a simpler way to do this, but 
 - **Use Node.js 22 or later.** The `@zcatalyst/*` 1.x packages need it. On Node 20, `npm install @zcatalyst/auth` gives you 0.0.x and doesn't warn you. The versions here are pinned, and a test checks the lockfile.
 - **`dedupe_key` and `claim_key` have to be unique.** Without the first, two copies that arrive together both get saved. Without the second, both go to Claude.
 - **The SDK can send a write twice.** When the connection drops it tries again, so an insert can say `DUPLICATE_VALUE` about the row it just made. `claim_token` shows whose claim it is.
-- **Someone has to retry.** If a request dies and the sender never tries again, the row stays `pending`. Look for old ones with `SELECT ROWID, message_id FROM SupportMessages WHERE triage_status = 'pending' LIMIT 300`. A query [returns at most 300 rows](https://docs.catalyst.zoho.com/en/cloud-scale/help/zcql/select/).
+- **Someone has to retry.** If a request dies and the sender never tries again, the row stays `pending`. Look for old ones with `SELECT ROWID, message_id FROM SupportMessages WHERE triage_status = 'pending' LIMIT 300`. A query [returns at most 300 rows by default](https://docs.catalyst.zoho.com/en/cloud-scale/help/zcql/select/).
 - **Same `message_id`, same message.** A second message with an ID you've already used isn't read.
-- **The function has 30 seconds in total.** That's the [Advanced I/O limit](https://docs.catalyst.zoho.com/en/serverless/help/functions/advanced-io/). If you raise the 20 seconds in `model.js`, leave time to save.
+- **The function has 30 seconds in total by default.** That's the [Advanced I/O limit](https://docs.catalyst.zoho.com/en/serverless/help/functions/advanced-io/). If you raise the 20 seconds in `model.js`, leave time to save.
 - **Customer messages go to Anthropic.** Claude Opus 5.6 [needs 30-day data retention](https://platform.claude.com/docs/en/manage-claude/api-and-data-retention#model-specific-data-retention-requirements). Check that this fits your privacy rules, or pick another model.
 - **New messages cost money.** Anyone with the secret can run up your Claude bill. Set a spend limit in the Claude Console.
 
@@ -188,6 +188,10 @@ An `UPDATE ... WHERE claimed_at = old` looks like a simpler way to do this, but 
 - Messages come in large bursts, or need more than 30 seconds each. Save them first and work through them with Catalyst Job Scheduling.
 - You need attachments. This reads text only.
 - Your help desk already does this.
+
+## Limits
+
+Limits of Catalyst itself that this repo mentions are defaults or what one test project showed, not fixed ceilings. Catalyst support can raise soft limits on request: write to support@zohocatalyst.com with your project, the limit and the number you need. See [Catalyst limits and how to raise them](https://github.com/srinathpasupathi/catalyst-examples/blob/main/limits.md).
 
 ## Related examples
 
