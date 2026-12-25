@@ -1,0 +1,8 @@
+node_modules/
+.catalystrc
+.build/
+*.log
+.env
+REPO.json
+# Has your secrets in it
+functions/support_triage/catalyst-config.json

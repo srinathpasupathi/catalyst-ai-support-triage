@@ -1,0 +1,15 @@
+{
+  "deployment": {
+    "name": "support_triage",
+    "stack": "node24",
+    "type": "advancedio",
+    "env_variables": {
+      "TRIAGE_SECRET": "replace-me",
+      "ANTHROPIC_API_KEY": "replace-me",
+      "CLAUDE_MODEL": "claude-opus-5-6"
+    }
+  },
+  "execution": {
+    "main": "index.js"
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "name": "catalyst-ai-support-triage",
+  "version": "1.0.0",
+  "private": true,
+  "license": "MIT",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "install:function": "npm ci --prefix functions/support_triage",
+    "test": "node --test test/*.test.js"
+  }
+}

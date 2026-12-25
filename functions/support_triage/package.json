@@ -1,0 +1,14 @@
+{
+  "name": "support_triage",
+  "version": "1.0.0",
+  "private": true,
+  "license": "MIT",
+  "main": "index.js",
+  "engines": { "node": ">=22" },
+  "dependencies": {
+    "@anthropic-ai/sdk": "1.25.0",
+    "@zcatalyst/auth": "1.0.1",
+    "@zcatalyst/datastore": "1.0.0",
+    "zod": "4.6.7"
+  }
+}

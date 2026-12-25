@@ -1,0 +1,7 @@
+{
+  "functions": {
+    "targets": ["support_triage"],
+    "ignore": [],
+    "source": "functions"
+  }
+}
