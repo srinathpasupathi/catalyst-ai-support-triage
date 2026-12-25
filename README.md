@@ -1,4 +1,4 @@
-# AI support triage
+# AI support triage on Catalyst by Zoho
 
 Sorts incoming support messages with Claude, using one function on [Catalyst by Zoho](https://catalyst.zoho.com/).
 Each message gets a category, a priority, a summary and a draft reply, all saved in Data Store. If the model fails, the message is still saved and marked for a person.
@@ -188,6 +188,15 @@ An `UPDATE ... WHERE claimed_at = old` looks like a simpler way to do this, but 
 - Messages come in large bursts, or need more than 30 seconds each. Save them first and work through them with Catalyst Job Scheduling.
 - You need attachments. This reads text only.
 - Your help desk already does this.
+
+## Related examples
+
+- [catalyst-docs-qa](https://github.com/srinathpasupathi/catalyst-docs-qa): answer questions from your own documents, with checked citations
+- [catalyst-document-archive](https://github.com/srinathpasupathi/catalyst-document-archive): scan documents and find them by the words in them
+- [catalyst-agent-memory](https://github.com/srinathpasupathi/catalyst-agent-memory): give coding agents a memory that lasts between sessions
+- [catalyst-mcp-server-starter](https://github.com/srinathpasupathi/catalyst-mcp-server-starter): host a remote MCP server
+
+All examples, sorted by what you want to build: [catalyst-examples](https://github.com/srinathpasupathi/catalyst-examples).
 
 ## License
 
