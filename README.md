@@ -5,6 +5,8 @@ Each message gets a category, a priority, a summary and a draft reply, all saved
 
 I work on Catalyst at Zoho. This is my own example, not an official Zoho product.
 
+**About Catalyst by Zoho:** it is an [agent-ready, full-stack cloud](https://catalyst.zoho.com/). One project brings front-end hosting, functions, app hosting, databases, file storage, sign-in, jobs, events and AI services. Coding agents can work with it through [agent skills](https://catalyst.zoho.com/catalyst-agent-skills.html), an [MCP server](https://docs.catalyst.zoho.com/en/ai-toolkit/catalyst-mcp-server/overview/) and a [CLI mode without prompts](https://docs.catalyst.zoho.com/en/ai-toolkit/ni-cli/motivation/).
+
 ## Status
 
 Deployed to a live Catalyst project and measured on 25 December 2026, in the Development environment in the India data centre. **The live call to Claude was not tested**, because no API key was available. [RESULTS.md](RESULTS.md) has the details.
