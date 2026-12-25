@@ -48,7 +48,7 @@ Everything is in `functions/support_triage/`:
 - The secret check. The function URL is public and the store uses admin scope.
 - Don't give the model tools, and don't send its reply to anyone automatically.
 - `describeError`. Logging a whole SDK error can log request headers with secrets.
-- `CLAIM_MS` has to stay longer than the 30 seconds a function can run.
+- `CLAIM_MS` has to stay longer than the 30 seconds a function can run by default.
 - Never commit `catalyst-config.json`.
 
 ## Limits
